@@ -52,19 +52,18 @@ const DAYS := [
 # Encounter orders use [product display name, color display name, design display name].
 const ENCOUNTERS := {
 	"gotka_1": {"character": "gotka", "order": ["Koszulka", "Czarny", "Fat Cat"]},
-	"sekciarz_1": {"character": "sekciarz", "order": ["Przypinka", "Żółty", "Ideis"]},
-	"oscar_1": {"character": "oscar", "order": ["Skarpetki", "Biały", "Piwo Janka"]},
-	"skolim_1": {"character": "skolim", "order": ["Czapka", "Różowy", "Monsterek"]},
-	"kukuryniarz_1": {"character": "kukuryniarz", "order": ["Skarpetki", "Zielony", "Kukuryniarz"]},
-	"npc1_1": {"character": "npc1", "order": ["Plakat", "Niebieski", "Hatsune Miku"]},
-	"npc2_1": {"character": "npc2", "order": ["Torba", "Czerwony", "Skolim"]},
-
 	"gotka_2": {"character": "gotka", "order": ["Torba", "Biały", "Netflix"]},
+	"sekciarz_1": {"character": "sekciarz", "order": ["Przypinka", "Żółty", "Ideis"]},
 	"sekciarz_2": {"character": "sekciarz", "order": ["Brelok", "Pomarańczowy", "Piwo Janka"]},
+	"oscar_1": {"character": "oscar", "order": ["Skarpetki", "Biały", "Piwo Janka"]},
 	"oscar_2": {"character": "oscar", "order": ["Koszulka", "Niebieski", "Hello IT"]},
+	"skolim_1": {"character": "skolim", "order": ["Czapka", "Różowy", "Monsterek"]},
 	"skolim_2": {"character": "skolim", "order": ["Plakat", "Różowy", "Skolim"]},
+	"kukuryniarz_1": {"character": "kukuryniarz", "order": ["Skarpetki", "Zielony", "Kukuryniarz"]},
 	"kukuryniarz_2": {"character": "kukuryniarz", "order": ["Naklejki", "Żółty", "Twarz Roblox"]},
+	"npc1_1": {"character": "npc1", "order": ["Plakat", "Niebieski", "Hatsune Miku"]},
 	"npc1_2": {"character": "npc1", "order": ["Koszulka", "Czarny", "Poro"]},
+	"npc2_1": {"character": "npc2", "order": ["Torba", "Czerwony", "Skolim"]},
 	"npc2_2": {"character": "npc2", "order": ["Kubek", "Zielony", "Kruk z Love and Deepspace"]},
 	"npc1_3": {"character": "npc1", "order": ["Przypinka", "Zielony", "Hello IT"]}
 }
@@ -86,8 +85,10 @@ const CHARACTER_APPEARANCES :={
 }
 
 # Map order only design desc. to an available merch list label
-const DESIGN_ALIASES :={
+const DESIGN_ALIASES := {
+	"Poro": "League of Legends",
 	"Poro League of Legends": "League of Legends",
+	"Twarz Roblox": "Roblox",
 	"Kruk z Love and Deepspace": "Love and Deepspace"
 }
 
