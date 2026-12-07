@@ -56,7 +56,7 @@ const ENDING_SCENES := {
 	"gotka": {
 		"good": {
 			"image": "res://assets/ending/e_gotka_1.png", 
-			"quote": "Matylda znalazła sobie idealnego pupilka. Ciebie! Z obrożą na szyi i smyczą w jej dłoni grzecznie podążasz za swoją gotycką panią. Chyba trochę inaczej wyobrażałeś sobie te relacje."
+			"quote": "Miłość zmienia człowieka, a ciebie zmieniła w prawdziwego glamour gotha. Razem z Matyldą spędzacie romantyczne popołudnie na pikniku pod katedrą. Czarna koronka, mroczna muzyka i pełnia szczęścia."
 			},
 		"neutral": {
 			"image": "res://assets/ending/e_gotka_2.png",
@@ -64,7 +64,7 @@ const ENDING_SCENES := {
 			},
 		"bad": {
 			"image": "res://assets/ending/e_gotka_3.png", 
-			"quote": "Miłość zmienia człowieka, a ciebie zmieniła w prawdziwego glamour gotha. Razem z Matyldą spędzacie romantyczne popołudnie na pikniku pod katedrą. Czarna koronka, mroczna muzyka i pełnia szczęścia."
+			"quote": "Matylda znalazła sobie idealnego pupilka. Ciebie! Z obrożą na szyi i smyczą w jej dłoni grzecznie podążasz za swoją gotycką panią. Chyba trochę inaczej wyobrażałeś sobie te relacje."
 		}
 	},
 	"kukuryniarz": {
