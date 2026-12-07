@@ -17,11 +17,11 @@ const ENDING_SCENES := {
 			"quote": "Miłość zwyciężyła! Ty i Oskar bierzecie ślub na wrocławskim śmietniku za sklepem. Wśród zaproszonych gości nie zabrakło najbliższej rodziny, czyli całej kolonii szczurów."
 		},
 		"neutral": {
-			"image": "res://assets/ending/e_oscar_2.png",
+			"image": "res://assets/ending/e_oscar_3.png",
 			"quote": "Wspólna przyszłość z Oskarem? Czemu nie! Co prawda mieszkacie teraz pod mostem, a waszą codziennością są uliczne bitwy o butelki kaucyjne, ale przynajmniej nigdy nie jest nudno."
 		},
 		"bad": {
-			"image": "res://assets/ending/e_oscar_3.png",
+			"image": "res://assets/ending/e_oscar_2.png",
 			"quote": "Los w końcu uśmiechnął się do Oskara! Dawny król ulicy dorobił się fortuny i teraz to on patrzy na ciebie z góry. Kto by pomyślał, że role tak szybko się odwrócą?"
 		}
 	},
@@ -56,7 +56,7 @@ const ENDING_SCENES := {
 	"gotka": {
 		"good": {
 			"image": "res://assets/ending/e_gotka_1.png", 
-			"quote": "Matylda znalazła sobie idealnego pupilka. Ciebie! Z obrożą na szyi i smyczą w jej dłoni grzecznie podążasz za swoją gotycką panią. Chyba trochę inaczej wyobrażałeś sobie te relacje."
+			"quote": "Miłość zmienia człowieka, a ciebie zmieniła w prawdziwego glamour gotha. Razem z Matyldą spędzacie romantyczne popołudnie na pikniku pod katedrą. Czarna koronka, mroczna muzyka i pełnia szczęścia."
 			},
 		"neutral": {
 			"image": "res://assets/ending/e_gotka_2.png",
@@ -64,7 +64,7 @@ const ENDING_SCENES := {
 			},
 		"bad": {
 			"image": "res://assets/ending/e_gotka_3.png", 
-			"quote": "Miłość zmienia człowieka, a ciebie zmieniła w prawdziwego glamour gotha. Razem z Matyldą spędzacie romantyczne popołudnie na pikniku pod katedrą. Czarna koronka, mroczna muzyka i pełnia szczęścia."
+			"quote": "Matylda znalazła sobie idealnego pupilka. Ciebie! Z obrożą na szyi i smyczą w jej dłoni grzecznie podążasz za swoją gotycką panią. Chyba trochę inaczej wyobrażałeś sobie te relacje."
 		}
 	},
 	"kukuryniarz": {

@@ -5,7 +5,6 @@ extends Node2D
 @onready var product_panel: Control = $ShopWorkArea/ProductPanel
 @onready var color_panel: Control = $ShopWorkArea/ColorPanel
 @onready var merch_select: ItemList = $ShopWorkArea/MerchPanel/MerchSelect
-@onready var result_label: Label = $ShopWorkArea/ResultPanel/ResultLabel
 @onready var product_preview: Control = $ShopWorkArea/ResultPanel/ProductPreview
 @onready var confirm_button: TextureButton = $ShopWorkArea/ConfirmButton
 @onready var shop_work_area: Control = $ShopWorkArea
@@ -127,11 +126,6 @@ var current_phase := ""
 var pending_order: Dictionary = {}
 var is_order_correct := false
 
-var overlay: Control
-var overlay_message: Label
-var overlay_buttons: VBoxContainer
-
-
 func set_game_cursor(cursor_texture: Texture2D) -> void:
 	if cursor_texture == null:
 		return
@@ -164,7 +158,6 @@ func _ready() -> void:
 	setup_merch_list()
 	setup_work_area_blocker()
 	confirm_button.pressed.connect(confirm_order)
-	create_temporary_dialogue_ui()
 	Dialogic.timeline_ended.connect(_on_dialogic_timeline_ended)
 	talk_button.pressed.connect(_on_talk_button_pressed)
 	update_day_counter()
@@ -658,102 +651,6 @@ func show_day_results() -> void:
 		"change_scene_to_file",
 		RESULTS_SCENE_PATH
 	)
-
-	
-func next_day() -> void:
-	if GameState.go_to_next_day():
-		overlay.hide()
-		start_customer()
-
-func show_final_ending() -> void:
-	current_phase = "ending"
-	var ending: Dictionary = GameState.finish_game()
-	var who := "Samotny gracz"
-	if ending["character"] != "":
-		who = GameData.CHARACTERS[ending["character"]]["name"]
-	var ending_labels := {"good": "Dobre", "neutral": "Neutralne", "bad": "Złe", "solo": "Samotne"}
-	var ending_label: String = ending_labels.get(ending["type"], ending["type"])
-	var message := "FINAŁ GRY\n%s\nTyp zakończenia: %s\nPunkty: %d\nID: %s" % [
-		who, ending_label, ending["points"], ending["id"]
-	]
-	show_action(message, "Zagraj ponownie", restart_game)
-
-func restart_game() -> void:
-	GameState.new_game()
-	overlay.hide()
-	start_customer()
-
-# TODO Replace this later with Dialogic speech bubbles and choices
-func create_temporary_dialogue_ui() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "TemporaryDialogueLayer"
-	layer.layer = 10
-	add_child(layer)
-
-	overlay = Control.new()
-	overlay.name = "TemporaryDialogueOverlay"
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(overlay)
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-
-	var dim := ColorRect.new()
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0, 0, 0, 0.5)
-	overlay.add_child(dim)
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var center := CenterContainer.new()
-	overlay.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(560, 300)
-	center.add_child(panel)
-
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 14)
-	panel.add_child(content)
-
-	overlay_message = Label.new()
-	overlay_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	overlay_message.custom_minimum_size = Vector2(520, 90)
-	content.add_child(overlay_message)
-
-	overlay_buttons = VBoxContainer.new()
-	overlay_buttons.add_theme_constant_override("separation", 8)
-	content.add_child(overlay_buttons)
-	overlay.hide()
-
-func clear_overlay_buttons() -> void:
-	for child in overlay_buttons.get_children():
-		overlay_buttons.remove_child(child)
-		child.queue_free()
-
-func show_choices(message: String, options: Array) -> void:
-	clear_overlay_buttons()
-	overlay_message.text = message
-	for option in options:
-		var button := Button.new()
-		button.text = option["text"]
-		button.custom_minimum_size = Vector2(520, 48)
-		var score: int = option["points"]
-		if current_phase == "intro":
-			button.pressed.connect(on_intro_choice.bind(score))
-		else:
-			button.pressed.connect(on_pickup_choice.bind(score))
-		overlay_buttons.add_child(button)
-	overlay.show()
-
-func show_action(message: String, button_text: String, callback: Callable) -> void:
-	clear_overlay_buttons()
-	overlay_message.text = message
-	var button := Button.new()
-	button.text = button_text
-	button.custom_minimum_size = Vector2(520, 50)
-	button.pressed.connect(callback)
-	overlay_buttons.add_child(button)
-	overlay.show()
 	
 func animate_customer_enter() -> void:
 	customer_is_moving = true
