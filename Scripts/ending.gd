@@ -17,11 +17,11 @@ const ENDING_SCENES := {
 			"quote": "Miłość zwyciężyła! Ty i Oskar bierzecie ślub na wrocławskim śmietniku za sklepem. Wśród zaproszonych gości nie zabrakło najbliższej rodziny, czyli całej kolonii szczurów."
 		},
 		"neutral": {
-			"image": "res://assets/ending/e_oscar_2.png",
+			"image": "res://assets/ending/e_oscar_3.png",
 			"quote": "Wspólna przyszłość z Oskarem? Czemu nie! Co prawda mieszkacie teraz pod mostem, a waszą codziennością są uliczne bitwy o butelki kaucyjne, ale przynajmniej nigdy nie jest nudno."
 		},
 		"bad": {
-			"image": "res://assets/ending/e_oscar_3.png",
+			"image": "res://assets/ending/e_oscar_2.png",
 			"quote": "Los w końcu uśmiechnął się do Oskara! Dawny król ulicy dorobił się fortuny i teraz to on patrzy na ciebie z góry. Kto by pomyślał, że role tak szybko się odwrócą?"
 		}
 	},
